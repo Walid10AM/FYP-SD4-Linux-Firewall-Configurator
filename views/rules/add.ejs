@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>
+    <%= title %>
+  </title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel='stylesheet' href='/stylesheets/style.css' />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark p-4 mb-4">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="/">Iptables UI</a>
+    </div>
+  </nav>
+  <main class="container p-4">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <% if (typeof success !== 'undefined' && !success && message) { %>
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+              <%= message %>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          <% } %>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <div>
+            <h3 class="mb-0">Add New Rule</h3>
+            <p class="text-muted mb-0">Add a new iptable rule</p>
+          </div>
+        </div>
+        <div class="mt-4">
+          <form action="/rules/add" method="POST">
+            
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label for="chain" class="form-label">Chain</label>
+                <select class="form-select" id="chain" name="chain" required>
+                  <option value="">Select chain...</option>
+                  <option value="INPUT">INPUT</option>
+                  <option value="FORWARD">FORWARD</option>
+                  <option value="OUTPUT">OUTPUT</option>
+                </select>
+                <div class="invalid-feedback">Please select a chain.</div>
+              </div>
+              <div class="col-md-4">
+                <label for="target" class="form-label">Target</label>
+                <select class="form-select" id="target" name="target" required>
+                  <option value="">Select target...</option>
+                  <option value="ACCEPT">ACCEPT</option>
+                  <option value="DROP">DROP</option>
+                  <option value="REJECT">REJECT</option>
+                </select>
+                <div class="invalid-feedback">Please select a target.</div>
+              </div>
+              <div class="col-md-4">
+                <label for="protocol" class="form-label">Protocol</label>
+                <select class="form-select" id="protocol" name="protocol" required>
+                  <option value="">Select protocol...</option>
+                  <option value="tcp">TCP</option>
+                  <option value="udp">UDP</option>
+                  <option value="icmp">ICMP</option>
+                  <option value="all">ALL</option>
+                </select>
+                <div class="invalid-feedback">Please select a protocol.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="source" class="form-label">Source</label>
+                <input type="text" class="form-control" id="source" name="source" placeholder="e.g. 0.0.0.0/0" required pattern="^(\d{1,3}\.){3}\d{1,3}(\/\d{1,2})?$">
+                <div class="invalid-feedback">Please enter a valid source IP (e.g. 0.0.0.0/0).</div>
+              </div>
+              <div class="col-md-6">
+                <label for="destination" class="form-label">Destination</label>
+                <input type="text" class="form-control" id="destination" name="destination" placeholder="e.g. 0.0.0.0/0" required pattern="^(\d{1,3}\.){3}\d{1,3}(\/\d{1,2})?$">
+                <div class="invalid-feedback">Please enter a valid destination IP (e.g. 0.0.0.0/0).</div>
+              </div>
+              <div class="col-md-6">
+                <label for="port" class="form-label">Port (optional)</label>
+                <input type="number" class="form-control" id="port" name="port" min="1" max="65535" placeholder="e.g. 80">
+              </div>
+              <div class="col-md-6">
+                <label for="detail" class="form-label">Detail (optional)</label>
+                <input type="text" class="form-control" id="detail" name="detail" placeholder="e.g. tcp dpt:80">
+              </div>
+            </div>
+            <div class="d-flex justify-content-end mt-4">
+              <button type="submit" class="btn btn-primary">Add Rule</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+    integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+    integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>
